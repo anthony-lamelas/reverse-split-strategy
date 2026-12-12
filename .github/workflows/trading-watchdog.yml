@@ -28,6 +28,9 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -56,5 +59,12 @@ jobs:
           # config.py warns (RuntimeWarning) when this is unset. Harmless here - the
           # watchdog never contacts the SEC - but set it to keep the log clean.
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          # Passed through env (not interpolated into the script) so a crafted
+          # dispatch input cannot inject shell commands.
+          INPUT_DATE: ${{ github.event.inputs.date }}
         run: |
-          python scripts/check_heartbeat.py ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+          if [ -n "$INPUT_DATE" ]; then
+            python scripts/check_heartbeat.py --date "$INPUT_DATE"
+          else
+            python scripts/check_heartbeat.py
+          fi
