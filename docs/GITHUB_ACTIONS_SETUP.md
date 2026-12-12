@@ -17,7 +17,7 @@ Go to your GitHub repository and add these secrets:
 Add these 3 secrets:
 
 1. **MONGODB_URI**
-   - Value: `mongodb+srv://RS:01SDcSCdulMJREai@cluster0.wauawr1.mongodb.net/?appName=Cluster0`
+   - Value: `mongodb+srv://<user>:<password>@<cluster>.mongodb.net/?appName=<app>`
    - (Your full MongoDB Atlas connection string)
 
 2. **MONGODB_DATABASE**
